@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Цифровая диагностика Truma</title>
+<meta name="description" content="Короткий разбор бизнеса для собственника: рынок, компания, до трех трудностей в деньгах и одна проверка на неделю.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%23ffc78f'/%3E%3Cstop offset='.5' stop-color='%23f4a2ad'/%3E%3Cstop offset='1' stop-color='%238ba0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='3' y='13' width='26' height='7' rx='3.5' fill='url(%23g)'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#" id="home">Truma</a>
+    <div class="status" id="status"><span class="dot" id="dot"></span><span id="statusText">Правила Truma · ответы остаются в браузере</span></div>
+  </header>
+  <nav class="steps noprint" id="steps" aria-label="Шаги диагностики"></nav>
+  <main id="app" aria-live="polite"></main>
+  <footer>
+    Truma · Цифровая диагностика для собственника. Не нужны данные клиентов, пациентов и сотрудников — только ваши оценки и диапазоны.
+    <a href="https://truma.pro/politika/" target="_blank" rel="noopener">Политика обработки данных</a>
+  </footer>
+</div>
+<dialog id="leadDialog">
+  <form method="dialog" id="leadForm">
+    <h2>Личный разбор с Екатериной</h2>
+    <p class="muted small">Екатерина посмотрит ваш отчет и вопросы из него. Отчет передается, только если вы отправите эту форму.</p>
+    <div class="stack">
+      <label class="field"><span>Как к вам обращаться</span><input name="name" required maxlength="80" autocomplete="name"></label>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <label class="field"><span>Телефон, Telegram или почта</span><input name="contact" required maxlength="120" autocomplete="tel"></label>
+      <label class="field"><span>Что хотите обсудить · необязательно</span><textarea name="comment" maxlength="600" rows="3"></textarea></label>
+      <label class="row small"><input type="checkbox" name="attach" checked> Приложить отчет диагностики</label>
+      <label class="row small"><input type="checkbox" name="consent" required> Согласен(на) на обработку данных по <a href="https://truma.pro/soglasie/" target="_blank" rel="noopener">согласию</a></label>
+      <p class="small note" id="leadNote" hidden></p>
+      <div class="row">
+        <button class="btn" value="send" id="leadSend">Отправить</button>
+        <button class="btn ghost" value="cancel" formnovalidate>Отмена</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="config.js"></script>
+<script src="market-data.js"></script>
+<script src="market.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
